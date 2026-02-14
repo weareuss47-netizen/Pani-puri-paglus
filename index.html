@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Pani ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  height: 100vh;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #ffc3a0);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  transition: 1s;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#mainContent {
+  position: relative;
+  top: 30%;
+}
+
+h1 {
+  font-size: 40px;
+  color: #d1006c;
+  text-shadow: 0 0 15px pink;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  margin: 15px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 0 20px #ff4d6d;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background: grey;
+  color: white;
+  position: absolute;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="mainContent">
+  <h1>If I'm the puri… will you be my pani, HER NAME? 🥺❤️</h1>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const mainContent = document.getElementById("mainContent");
+
+let clicked = false;
+
+/* NO button runs */
+document.addEventListener("mousemove", function(e) {
+  const rect = noBtn.getBoundingClientRect();
+  const distance = Math.sqrt(
+    Math.pow(e.clientX - rect.left, 2) +
+    Math.pow(e.clientY - rect.top, 2)
+  );
+
+  if (distance < 100) {
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  }
+});
+
+/* YES click */
+yesBtn.addEventListener("click", function() {
+
+  if (clicked) return;
+  clicked = true;
+
+  mainContent.style.display = "none";
+
+  /* Soft glow */
+  document.body.style.boxShadow = "inset 0 0 200px rgba(255,0,100,0.3)";
+
+  /* Giant pulsing heart */
+  let heart = document.createElement("div");
+  heart.innerText = "❤️";
+  heart.style.position = "fixed";
+  heart.style.top = "50%";
+  heart.style.left = "50%";
+  heart.style.transform = "translate(-50%, -50%)";
+  heart.style.fontSize = "300px";
+  heart.style.opacity = "0.2";
+  heart.style.animation = "pulse 2s infinite";
+  heart.style.zIndex = "1";
+  document.body.appendChild(heart);
+
+  /* Big message */
+  let big = document.createElement("div");
+  big.innerText = "Us together makes Pani Puri ❤️";
+  big.style.position = "fixed";
+  big.style.top = "50%";
+  big.style.left = "50%";
+  big.style.transform = "translate(-50%, -50%)";
+  big.style.fontSize = "75px";
+  big.style.fontWeight = "bold";
+  big.style.color = "#ff0066";
+  big.style.textAlign = "center";
+  big.style.opacity = "0";
+  big.style.transition = "opacity 2s";
+  big.style.zIndex = "10";
+  big.style.textShadow = "0 0 40px red";
+  document.body.appendChild(big);
+
+  setTimeout(() => {
+    big.style.opacity = "1";
+  }, 300);
+
+  /* Confetti */
+  let confettiInterval = setInterval(() => {
+    for (let i = 0; i < 10; i++) {
+      let confetti = document.createElement("div");
+      confetti.style.position = "absolute";
+      confetti.style.width = "8px";
+      confetti.style.height = "8px";
+      confetti.style.backgroundColor =
+        ["#ff4d6d", "#ffd700", "#00c3ff", "#7b2ff7"][Math.floor(Math.random()*4)];
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.top = "-10px";
+      confetti.style.animation = "fall 4s linear forwards";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 4000);
+    }
+  }, 300);
+
+  setTimeout(() => clearInterval(confettiInterval), 5000);
+
+  /* Floating muah */
+  for (let i = 0; i < 35; i++) {
+    let kiss = document.createElement("div");
+    kiss.innerText = "muahhh 💋";
+    kiss.style.position = "absolute";
+    kiss.style.left = Math.random() * window.innerWidth + "px";
+    kiss.style.top = Math.random() * window.innerHeight + "px";
+    kiss.style.fontSize = Math.random() * 30 + 16 + "px";
+    kiss.style.color = "red";
+    kiss.style.opacity = "0";
+    kiss.style.transition = "opacity 2s";
+    document.body.appendChild(kiss);
+
+    setTimeout(() => kiss.style.opacity = "1", 200);
+
+    setTimeout(() => {
+      kiss.style.opacity = "0";
+      setTimeout(() => kiss.remove(), 2000);
+    }, 6000);
+  }
+
+});
+</script>
+
+</body>
+</html>
